@@ -63,8 +63,8 @@ export const brand = {
 };
 
 export const ctas = {
-  createAccount: { label: "Criar conta", href: LINK_PREENCHER }, // [PREENCHER] URL de registo
-  login: { label: "Entrar", href: LINK_PREENCHER }, // [PREENCHER] URL de acesso
+  createAccount: { label: "Criar conta", href: "https://app.lecypay.site/" },
+  login: { label: "Entrar", href: "https://app.lecypay.site/" },
   downloadApp: { label: "Baixar a app", href: "/#app" },
   sales: { label: "Falar com a equipa comercial", href: "https://wa.me/244928312384" },
 };
