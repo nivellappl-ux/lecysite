@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { seo } from "@/components/sites/lecypay/content";
+import { CursorGlow } from "@/components/sites/lecypay/CursorGlow";
+import { MotionProvider } from "@/components/sites/lecypay/MotionProvider";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -50,7 +52,12 @@ export default function RootLayout({
         {/* ativa as animações de revelação só quando há JavaScript (sem JS o conteúdo fica visível) */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('lp-js')" }} />
       </head>
-      <body className="min-h-full flex flex-col overflow-x-clip">{children}</body>
+      <body className="min-h-full flex flex-col overflow-x-clip">
+        <MotionProvider>
+          {children}
+          <CursorGlow />
+        </MotionProvider>
+      </body>
     </html>
   );
 }

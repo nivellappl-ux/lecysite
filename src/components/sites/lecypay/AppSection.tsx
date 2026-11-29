@@ -9,6 +9,7 @@ export function AppSection() {
   return (
     <section
       id="app"
+      data-glow
       className="relative overflow-hidden bg-[linear-gradient(110deg,var(--lp-ink-950)_20%,var(--lp-ink-800)_70%,var(--lp-ink-700))] pt-12 text-white lg:pt-[calc(120*var(--fx))]"
     >
       <DarkOverlay flip />

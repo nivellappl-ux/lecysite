@@ -390,3 +390,127 @@
 .lp-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ================================================================== */
+/* Trazido do projeto legacy-payment                                   */
+/* ================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* cores da app Lecy Pay — usadas só na calculadora ("estilo da app") */
+  --lp-lime: #e8ff1f;
+  --lp-app-blue: #2e43ff;
+  --lp-app-blue-light: #6d7dff;
+  --lp-app-lavender: #a9b2ff;
+  --lp-app-surface: #111113;
+}
+@theme inline {
+  --color-lime: var(--lp-lime);
+  --color-app-blue: var(--lp-app-blue);
+  --color-app-lavender: var(--lp-app-lavender);
+  --color-app-surface: var(--lp-app-surface);
+}
+
+/* Botão "pressionável": feedback imediato em :active (scale 0.97, 160ms ease-out) */
+@utility pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Gradiente da marca (monocromático Lecy Pay) */
+@utility bg-brand-gradient {
+  background: linear-gradient(150deg, var(--lp-ink-700) 0%, var(--lp-ink-900) 45%, var(--lp-ink-950) 100%);
+}
+
+/* Cartão em gradiente da app: lavanda → azul elétrico → azul claro, com núcleo escuro desfocado */
+@utility bg-app-blue {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #b9a6ff 0%, #2e43ff 36%, #2e43ff 74%, #6d7dff 100%);
+  &::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 16%;
+    bottom: -6%;
+    z-index: -1;
+    border-radius: 90px;
+    background: #05082a;
+    filter: blur(60px);
+  }
+}
+
+/* Aro de luz interior dos cartões da app */
+@utility rim {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+/* Slider com polegar lima (estilo da app) */
+@utility range-lime {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--lp-lime) 0 var(--fill, 50%), rgb(255 255 255 / 0.14) var(--fill, 50%) 100%);
+  }
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.14);
+  }
+  &::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--lp-lime);
+  }
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: -9px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--lp-lime);
+    border: 4px solid #0b0b0c;
+    box-shadow:
+      0 0 0 1px rgb(232 255 31 / 0.6),
+      0 6px 18px -4px rgb(232 255 31 / 0.6);
+    transition: transform 160ms var(--ease-out);
+  }
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--lp-lime);
+    border: 4px solid #0b0b0c;
+  }
+  &:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgb(232 255 31 / 0.35);
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -66,7 +66,7 @@ export const ctas = {
   createAccount: { label: "Criar conta", href: LINK_PREENCHER }, // [PREENCHER] URL de registo
   login: { label: "Entrar", href: LINK_PREENCHER }, // [PREENCHER] URL de acesso
   downloadApp: { label: "Baixar a app", href: "/#app" },
-  sales: { label: "Falar com a equipa comercial", href: "/#contactos" },
+  sales: { label: "Falar com a equipa comercial", href: "https://wa.me/244928312384" },
 };
 
 /* ------------------------------------------------------------------ */
@@ -323,7 +323,7 @@ export const trust = {
     { name: "Legacy International", logo: "/sites/lecypay/partners/legacy-international-logo.webp", width: 900, height: 303 },
     { name: "Multicaixa (EMIS)", logo: "/sites/lecypay/partners/multicaixa-logo.webp", width: 900, height: 830 },
     { name: "Multicaixa Express (EMIS)", logo: "/sites/lecypay/partners/multicaixa-express-logo.webp", width: 900, height: 696 },
-    { name: "AppyPay", logo: null, width: 0, height: 0 }, // [PREENCHER] enviar o logo oficial da AppyPay
+    { name: "AppyPay", logo: "/sites/lecypay/partners/appypay-logo.webp", width: 640, height: 292 },
   ] satisfies { name: string; logo: string | null; width: number; height: number }[],
   cards: [
     { icon: "lock", title: "Proteção de dados", text: "Os seus dados pessoais e de pagamento são tratados com confidencialidade. Detalhes técnicos: [PREENCHER]." },
@@ -373,9 +373,11 @@ export const footer = {
     nif: "NIF 500274348",
   },
   contacts: [
-    { label: "E-mail", value: PREENCHER },
-    { label: "Telefone", value: PREENCHER },
-  ],
+    { kind: "email", label: "E-mail", value: "info@internacionallegacy.com", href: "mailto:info@internacionallegacy.com" },
+    { kind: "email", label: "Apoio ao cliente", value: "clientes@lecypay.site", href: "mailto:clientes@lecypay.site" },
+    { kind: "phone", label: "Telefone", value: "+244 928 312 384", href: "tel:+244928312384" },
+    { kind: "whatsapp", label: "WhatsApp", value: "+244 928 312 384", href: "https://wa.me/244928312384" },
+  ] satisfies { kind: "email" | "phone" | "whatsapp"; label: string; value: string; href: string }[],
   socials: [
     { label: "Facebook", href: LINK_PREENCHER }, // [PREENCHER]
     { label: "Instagram", href: LINK_PREENCHER }, // [PREENCHER]
@@ -460,4 +462,115 @@ export const mockups: Record<MockupVariant, MockupScreen> = {
     seed: 31,
     alt: "Ecrã ilustrativo do painel Lecy Pay Empresas com cobranças recorrentes e clientes",
   },
+};
+
+/* ------------------------------------------------------------------ */
+/* Componentes trazidos do projeto legacy-payment (adaptados a Lecy Pay) */
+/* ------------------------------------------------------------------ */
+
+/** Checkout interativo do hero (tudo simulado, sem backend). */
+export const checkoutDemo = {
+  merchant: "loja.ao",
+  amountLabel: "Total a pagar",
+  amount: "24.500 Kz",
+  heading: "Escolha como pagar",
+  methods: [
+    { name: "Multicaixa Express", detail: "Pagamento instantâneo", tone: "orange" },
+    { name: "Referência de pagamento", detail: "ATM ou homebanking", tone: "blue" },
+    { name: "Cartão Visa/Mastercard", detail: "Crédito ou débito", tone: "ink" },
+    { name: "Unitel Money", detail: "Carteira móvel", tone: "red" },
+    { name: "Transferência bancária", detail: "Todos os bancos", tone: "green" },
+  ],
+  reference: { entity: "Entidade", entityValue: "01234", reference: "Referência", referenceValue: "987 654 321", amount: "Montante" },
+  hint: "Experimente: escolha um método",
+  phoneLabel: "Número de telemóvel",
+  phonePlaceholder: "9XX XXX XXX",
+  phoneDemoValue: "923 456 789",
+  referenceTitle: "Pague com esta referência",
+  pay: "Pagar",
+  paid: "Já paguei",
+  secure: "Seguro",
+  processing: "A confirmar no seu telemóvel…",
+  successTitle: "Pagamento confirmado",
+  successText: "O comerciante recebeu a notificação.",
+  again: "Repetir demonstração",
+  back: "Voltar",
+  toast: "Novo pagamento",
+  now: "agora",
+};
+
+/** Secção "dor": narrativa presa ao scroll (problema → solução). */
+export const pain = {
+  title: "Receber pagamentos deveria trabalhar para o seu negócio. Não contra ele.",
+  solution: "resolve os quatro.",
+  cards: [
+    { icon: "ban", title: "Recusado pelos bancos tradicionais", text: "O seu negócio é digital e ninguém lhe explica porquê." },
+    { icon: "cardOff", title: "Os clientes não conseguem pagar", text: "Cartões falham, sem Multicaixa Express, carrinhos abandonados." },
+    { icon: "shieldAlert", title: "Perde receita com fraude", text: "Estornos e pagamentos falsos sem ninguém para o apoiar." },
+    { icon: "hourglass", title: "Espera dias pelo seu dinheiro", text: "Liquidações lentas travam o fluxo de caixa." },
+  ] satisfies { icon: "ban" | "cardOff" | "shieldAlert" | "hourglass"; title: string; text: string }[],
+};
+
+/** Calculadora de taxas no estilo da app Lecy Pay. */
+export const calculator = {
+  eyebrow: "Calculadora",
+  title: "Quanto fica para si?",
+  subtitle: "Mova o cursor e veja, ao kwanza, quanto recebe com o Lecy Pay.",
+  volumeLabel: "Vendas por mês",
+  volumeMin: 100_000,
+  volumeMax: 50_000_000,
+  volumeDefault: 2_500_000,
+  ticketLabel: "Valor médio por venda",
+  ticketOptions: [2_500, 10_000, 50_000],
+  methodLabel: "Método",
+  methods: ["Multicaixa Express", "Referência"],
+  periodLabel: "Período",
+  periods: ["Mês", "Ano"],
+  // Taxas do produto (docs da app: 0,99 % por pagamento; levantamento 0,5 %, mínimo 300 Kz)
+  feeRate: 0.0099,
+  withdrawRate: 0.005,
+  withdrawMin: 300,
+  // Comparação: estimativa de um gateway tradicional. Ajuste se tiver o valor real.
+  compareRate: 0.025,
+  compareLabel: "Gateway tradicional (estimativa 2,5%)",
+  brandLabel: "Lecy Pay",
+  youReceive: "Recebe na conta",
+  fees: "Taxas Lecy Pay",
+  withdraw: "Levantamento",
+  confirmation: "Confirmação",
+  confirmationValues: ["Instantânea", "Até 1 minuto"],
+  saving: "Poupa face a um gateway tradicional",
+  transactions: "pagamentos",
+  settlement: "Liquidação",
+  settlementValue: "D+1 útil",
+  disclaimer: "Simulação indicativa. Taxas finais confirmadas na abertura de conta.",
+  cta: "Abrir conta com estas taxas",
+};
+
+/** Mini dashboard (banda Lecy Pay Empresas). Dados ilustrativos. */
+export const miniDashboard = {
+  title: "Hoje",
+  total: "Kz 1 284 500",
+  change: "+18,4%",
+  series: [12, 18, 15, 22, 19, 28, 26, 34, 31, 40, 37, 46],
+  rows: [
+    { name: "Kianda Store", method: "Multicaixa Express", amount: "+12 500 Kz" },
+    { name: "Ngola Tickets", method: "Referência", amount: "+48 000 Kz" },
+    { name: "Luanda Eats", method: "Multicaixa Express", amount: "+7 250 Kz" },
+    { name: "Kuia Academia", method: "Referência", amount: "+95 000 Kz" },
+  ],
+};
+
+/** Toasts, copiar e página 404. */
+export const ui = {
+  copied: "Copiado",
+  copy: "Copiar",
+};
+
+export const notFound = {
+  code: "404",
+  referenceLabel: "Referência",
+  title: "Esta referência não existe",
+  text: "A página que procura foi movida ou nunca existiu. Volte ao início e continue a receber pagamentos sem complicações.",
+  cta: "Voltar ao início",
 };

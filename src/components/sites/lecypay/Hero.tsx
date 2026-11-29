@@ -2,18 +2,30 @@
 
 import Link from "next/link";
 
-import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { ctas, hero } from "./content";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Bell } from "lucide-react";
+import { CheckoutDemo } from "./CheckoutDemo";
+import { checkoutDemo, ctas, hero } from "./content";
 import { DarkOverlay } from "./DarkOverlay";
-import { PhoneMockup } from "./PhoneMockup";
+import { PhoneFrame } from "./PhoneMockup";
 import { WordReveal } from "./Reveal";
+import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function Hero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = hero.slides.length;
+
+  // Notificação "+24.500 Kz" cai ao lado do telemóvel quando a demo é paga, e sai sozinha.
+  const [paidAt, setPaidAt] = useState<number | null>(null);
+  const onPaid = useCallback(() => setPaidAt(Date.now()), []);
+  useEffect(() => {
+    if (!paidAt) return;
+    const t = setTimeout(() => setPaidAt(null), 3600);
+    return () => clearTimeout(t);
+  }, [paidAt]);
 
   useEffect(() => {
     if (paused) return;
@@ -28,6 +40,7 @@ export function Hero() {
     <section
       aria-roledescription="carrossel"
       aria-label="Destaques Lecy Pay"
+      data-glow
       className="relative overflow-hidden bg-ink-950 text-white lg:h-[calc(720*var(--fx))]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -102,20 +115,43 @@ export function Hero() {
           </div>
         </div>
 
-        {/* mockup (substitui a pessoa recortada da referência) */}
-        <div className="relative mt-12 flex h-[440px] justify-center lg:mt-0 lg:h-full lg:items-end">
-          {hero.slides.map((s, i) => (
-            <div
-              key={s.mockup}
-              aria-hidden={i !== index}
-              className={cn(
-                "absolute bottom-[-120px] left-1/2 w-[260px] -translate-x-1/2 transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] lg:right-[calc(20*var(--fx))] lg:bottom-[calc(-90*var(--fx))] lg:left-auto lg:w-[calc(320*var(--fx))] lg:translate-x-0",
-                i === index ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
-              )}
-            >
-              <PhoneMockup variant={s.mockup} tone="light" />
-            </div>
-          ))}
+        {/* checkout interativo dentro do telemóvel (trazido do legacy-payment) */}
+        <div className="relative mt-12 mb-12 flex justify-center lg:my-0 lg:h-full lg:items-center lg:justify-end lg:pr-[calc(30*var(--fx))]">
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.15 }}
+            className="relative w-[268px] lg:w-[calc(276*var(--fx))]"
+          >
+            <PhoneFrame className="w-full">
+              <CheckoutDemo onPaid={onPaid} />
+            </PhoneFrame>
+
+            {/* notificação "+24.500 Kz" quando a demonstração é paga */}
+            <AnimatePresence>
+              {paidAt ? (
+                <motion.div
+                  key={paidAt}
+                  initial={{ opacity: 0, y: -16, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1, transition: { type: "spring", duration: 0.5, bounce: 0.25 } }}
+                  exit={{ opacity: 0, y: -8, transition: { duration: 0.2, ease: "easeOut" } }}
+                  className="absolute top-[6%] left-1/2 z-30 flex w-[250px] -translate-x-1/2 items-center gap-3 rounded-[20px] bg-white/95 p-3 text-ink-950 lp-shadow-lg backdrop-blur sm:right-[-30%] sm:left-auto sm:translate-x-0"
+                  role="status"
+                >
+                  <span className="bg-brand-gradient grid size-10 shrink-0 place-items-center rounded-full text-white">
+                    <Bell className="size-4" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-base font-bold tabular-nums">+{checkoutDemo.amount}</span>
+                    <span className="block truncate text-xs text-steel-500">
+                      {checkoutDemo.toast} · {checkoutDemo.merchant}
+                    </span>
+                  </span>
+                  <span className="text-[11px] text-steel-500">{checkoutDemo.now}</span>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </div>
     </section>

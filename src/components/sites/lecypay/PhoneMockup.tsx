@@ -235,3 +235,24 @@ export function PhoneMockup({
     </div>
   );
 }
+
+/** Moldura de titânio com ecrã livre (`children`) — usada pelo checkout interativo do hero. */
+export function PhoneFrame({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={cn("@container relative aspect-[9/19.5]", className)}>
+      <div className="absolute inset-0 rounded-[15cqw] bg-[linear-gradient(145deg,#7a7e85_0%,#26282c_22%,#0f1012_55%,#3b3e44_85%,#8b8f96_100%)] p-[1.5cqw] shadow-[0_3cqw_8cqw_-2cqw_rgb(0_0_0/0.5)]">
+        <span className="absolute top-[20%] -left-[0.6cqw] h-[6%] w-[0.9cqw] rounded-l bg-[#3b3e44]" />
+        <span className="absolute top-[28%] -left-[0.6cqw] h-[9%] w-[0.9cqw] rounded-l bg-[#3b3e44]" />
+        <span className="absolute top-[24%] -right-[0.6cqw] h-[12%] w-[0.9cqw] rounded-r bg-[#3b3e44]" />
+        <div className="relative h-full overflow-hidden rounded-[13.5cqw] bg-white ring-1 ring-black/60">
+          <div className="flex items-center justify-between px-[7cqw] pt-[3.6cqw] text-[3cqw] font-semibold text-ink-950" aria-hidden>
+            <span>9:41</span>
+            <span className="h-[7.5cqw] w-[27cqw] rounded-full bg-black" />
+            <span className="h-[3.2cqw] w-[6cqw] rounded-[1cqw] border border-ink-950" />
+          </div>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,14 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { plans, type MockupVariant } from "./content";
 import { Icon } from "./icons";
 import { PhoneMockup } from "./PhoneMockup";
 import { Reveal } from "./Reveal";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
 export function PlansSection() {
   const [active, setActive] = useState<MockupVariant>(plans.items[0].id);
+  const touch = useMediaQuery("(pointer: coarse)");
+  const step = (delta: 1 | -1) => {
+    const n = plans.items.length;
+    const i = plans.items.findIndex((p) => p.id === active);
+    setActive(plans.items[(i + delta + n) % n].id);
+  };
 
   return (
     <section className="overflow-hidden pt-0 pb-12 lg:pt-[calc(64*var(--fx))] lg:pb-[calc(48*var(--fx))]">
@@ -69,7 +77,19 @@ export function PlansSection() {
                 })}
               </ul>
 
-              <div className="relative grid h-[460px] place-items-center lg:h-[calc(470*var(--fx))]">
+              <motion.div
+                // Swipe no telemóvel (trazido do legacy-payment): um gesto rápido chega, não é preciso arrastar até um limite.
+                drag={touch ? "x" : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.18}
+                dragDirectionLock
+                onDragEnd={(_, info) => {
+                  const flick = Math.abs(info.velocity.x) > 350;
+                  if (info.offset.x < -60 || (flick && info.velocity.x < 0)) step(1);
+                  else if (info.offset.x > 60 || (flick && info.velocity.x > 0)) step(-1);
+                }}
+                className="relative grid h-[460px] touch-pan-y place-items-center lg:h-[calc(470*var(--fx))]"
+              >
                 {/* cartão decorativo atrás do telemóvel */}
                 <div className="absolute top-[8%] right-[2%] hidden w-[58%] rounded-2xl bg-ink-950 p-5 text-white shadow-2xl sm:block lg:rounded-[calc(14*var(--fx))] lg:p-[calc(18*var(--fx))]">
                   <div className="text-xs text-steel-300 lg:text-[calc(10*var(--fx))]">Resumo</div>
@@ -91,7 +111,7 @@ export function PlansSection() {
                     <PhoneMockup variant={p.id} />
                   </div>
                 ))}
-              </div>
+              </motion.div>
             </div>
           </div>
         </Reveal>

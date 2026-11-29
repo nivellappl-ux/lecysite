@@ -3,8 +3,9 @@
 import Link from "next/link";
 
 import { useState } from "react";
-import { ChevronDown, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { app, footer } from "./content";
+import { CopyButton } from "./CopyButton";
 import { DarkOverlay } from "./DarkOverlay";
 import { Logo } from "./Logo";
 import { StoreButton } from "./StoreButton";
@@ -14,7 +15,7 @@ export function Footer() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <footer id="contactos" className="relative overflow-hidden bg-ink-900 text-white">
+    <footer id="contactos" data-glow className="relative overflow-hidden bg-ink-900 text-white">
       <DarkOverlay className="opacity-60" />
       <div className="lp-container relative z-10 pt-12 pb-10 lg:pt-[calc(80*var(--fx))] lg:pb-[calc(48*var(--fx))]">
         {/* colunas de links */}
@@ -64,18 +65,22 @@ export function Footer() {
                 <MapPin className="mt-0.5 size-4 shrink-0 lg:size-[calc(12*var(--fx))]" aria-hidden="true" />
                 <span>{footer.company.address}</span>
               </li>
-              {footer.contacts.map((c, i) => (
-                <li key={c.label} className="flex items-center gap-2">
-                  {i === 0 ? (
-                    <Mail className="size-4 shrink-0 lg:size-[calc(12*var(--fx))]" aria-hidden="true" />
-                  ) : (
-                    <Phone className="size-4 shrink-0 lg:size-[calc(12*var(--fx))]" aria-hidden="true" />
-                  )}
-                  <span>
-                    {c.label}: {c.value}
-                  </span>
-                </li>
-              ))}
+              {footer.contacts.map((c) => {
+                const ContactIcon = c.kind === "email" ? Mail : c.kind === "whatsapp" ? MessageCircle : Phone;
+                return (
+                  <li key={c.label} className="flex items-center gap-2">
+                    <ContactIcon className="size-4 shrink-0 lg:size-[calc(12*var(--fx))]" aria-hidden="true" />
+                    <a
+                      href={c.href}
+                      {...(c.kind === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="break-all transition-colors hover:text-white"
+                    >
+                      <span className="text-white/55">{c.label}:</span> {c.value}
+                    </a>
+                    <CopyButton value={c.value} label={c.label} className="text-white/55 hover:bg-white/10 hover:text-white" />
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
