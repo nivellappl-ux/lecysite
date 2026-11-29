@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Bell } from "lucide-react";
+import { ArrowRight, Bell } from "./iconsax";
 import { CheckoutDemo } from "./CheckoutDemo";
 import { checkoutDemo, ctas, hero } from "./content";
 import { DarkOverlay } from "./DarkOverlay";
@@ -135,7 +135,7 @@ export function Hero() {
                   initial={{ opacity: 0, y: -16, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1, transition: { type: "spring", duration: 0.5, bounce: 0.25 } }}
                   exit={{ opacity: 0, y: -8, transition: { duration: 0.2, ease: "easeOut" } }}
-                  className="absolute top-[6%] left-1/2 z-30 flex w-[250px] -translate-x-1/2 items-center gap-3 rounded-[20px] bg-white/95 p-3 text-ink-950 lp-shadow-lg backdrop-blur sm:right-[-30%] sm:left-auto sm:translate-x-0"
+                  className="absolute top-[6%] left-1/2 z-30 flex w-[250px] -translate-x-1/2 items-center gap-3 rounded-[12px] bg-white/95 p-3 text-ink-950 lp-shadow-lg backdrop-blur sm:right-[-30%] sm:left-auto sm:translate-x-0"
                   role="status"
                 >
                   <span className="bg-brand-gradient grid size-10 shrink-0 place-items-center rounded-full text-white">

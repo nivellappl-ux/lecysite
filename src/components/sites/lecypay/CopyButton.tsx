@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "./iconsax";
 import { ui } from "./content";
 import { useToast } from "./Toast";
 import { cn } from "@/lib/utils";

@@ -17,7 +17,7 @@ export function ImpulsoSection() {
     <section id="impulso" className="lp-section overflow-hidden">
       <div className="lp-container">
         <Reveal anim="zoom-in">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-silver-100 via-mist-50 to-silver-200 px-5 py-10 lg:rounded-[calc(24*var(--fx))] lg:px-[calc(64*var(--fx))] lg:py-[calc(72*var(--fx))]">
+          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-silver-100 via-mist-50 to-silver-200 px-5 py-10 lg:rounded-[calc(12*var(--fx))] lg:px-[calc(64*var(--fx))] lg:py-[calc(72*var(--fx))]">
             <div className="lp-glow top-1/3 right-1/4 h-72 w-72 bg-glow-graphite/20" />
             <div className="relative grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[calc(32*var(--fx))]">
               <div>
@@ -48,7 +48,7 @@ export function ImpulsoSection() {
                     key={g.title}
                     delay={200 + i * 200}
                     className={cn(
-                      "rounded-2xl bg-white p-5 lp-shadow-md lg:w-[calc(330*var(--fx))] lg:rounded-[calc(14*var(--fx))] lg:p-[calc(18*var(--fx))]",
+                      "rounded-lg bg-white p-5 lp-shadow-md lg:w-[calc(330*var(--fx))] lg:rounded-[calc(9*var(--fx))] lg:p-[calc(18*var(--fx))]",
                       positions[i],
                     )}
                   >

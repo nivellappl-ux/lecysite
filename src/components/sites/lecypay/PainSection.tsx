@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { Ban, CreditCard, Hourglass, ShieldAlert, type LucideIcon } from "lucide-react";
+import { Ban, CreditCard, Hourglass, ShieldAlert, type AppIcon } from "./iconsax";
 import { brand, pain } from "./content";
 import { DarkOverlay } from "./DarkOverlay";
 import { Logo } from "./Logo";
@@ -23,7 +23,7 @@ const positions = [
   { className: "lg:right-[5%] lg:bottom-[8%]", rotate: -5, from: 240, dir: [-1, -1] },
 ] as const;
 
-const icons: Record<(typeof pain.cards)[number]["icon"], LucideIcon> = {
+const icons: Record<(typeof pain.cards)[number]["icon"], AppIcon> = {
   ban: Ban,
   cardOff: CreditCard,
   shieldAlert: ShieldAlert,
@@ -81,7 +81,7 @@ export function PainSection() {
               style={{ opacity: logoOpacity, scale: logoScale, filter: logoBlur }}
               className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 text-center"
             >
-              <span className="rounded-[28px] bg-white/[0.06] px-8 py-6 shadow-[0_0_80px_-10px_rgba(220,224,232,0.35)] ring-1 ring-white/15 ring-inset backdrop-blur-md">
+              <span className="rounded-[14px] bg-white/[0.06] px-8 py-6 shadow-[0_0_80px_-10px_rgba(220,224,232,0.35)] ring-1 ring-white/15 ring-inset backdrop-blur-md">
                 <Logo className="w-[220px] lg:w-[calc(220*var(--fx))]" />
               </span>
               <p className="max-w-[22ch] text-[28px] leading-tight font-bold text-white lg:text-[calc(30*var(--fx))]">
@@ -150,7 +150,7 @@ function PainCard({
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.6, delay: index * 0.08 }}
-        className="rounded-[24px] bg-white p-5 text-ink-950 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)] ring-1 ring-white/10"
+        className="rounded-[12px] bg-white p-5 text-ink-950 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)] ring-1 ring-white/10"
       >
         <span className="grid size-11 place-items-center rounded-full bg-ink-950 text-white">
           <Icon className="size-5" aria-hidden />

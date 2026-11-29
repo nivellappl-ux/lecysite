@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ChevronRight, Copy, Loader2, Lock, RotateCcw, Smartphone } from "lucide-react";
+import { ArrowLeft, ChevronRight, Copy, Loader2, Lock, RotateCcw, Smartphone } from "./iconsax";
 import { checkoutDemo as d, ui } from "./content";
 import { PaymentMethodIcon } from "./PaymentMethodIcon";
 import { useToast } from "./Toast";
@@ -84,7 +84,7 @@ export function CheckoutDemo({ onPaid }: { onPaid?: () => void }) {
           <Lock className="size-3" aria-hidden /> {d.secure}
         </span>
       </div>
-      <div className="bg-brand-gradient mt-3 rounded-2xl p-3 text-white">
+      <div className="bg-brand-gradient mt-3 rounded-lg p-3 text-white">
         <p className="text-[10px] font-medium text-white/70">{d.amountLabel}</p>
         <p className="text-[22px] font-bold tracking-tight tabular-nums">{d.amount}</p>
       </div>
@@ -171,7 +171,7 @@ export function CheckoutDemo({ onPaid }: { onPaid?: () => void }) {
               <>
                 <BackButton onClick={() => go("choose", -1)} />
                 <p className="mt-2 text-[14px] font-bold">{d.referenceTitle}</p>
-                <dl className="mt-3 divide-y divide-silver-200 rounded-2xl bg-mist-50">
+                <dl className="mt-3 divide-y divide-silver-200 rounded-lg bg-mist-50">
                   {[
                     [d.reference.entity, d.reference.entityValue],
                     [d.reference.reference, d.reference.referenceValue],
@@ -220,7 +220,7 @@ export function CheckoutDemo({ onPaid }: { onPaid?: () => void }) {
                     setTouched(true);
                     go("choose", -1);
                   }}
-                  className="pressable mt-3 inline-flex items-center gap-1.5 rounded-full bg-mist-50 px-3 py-1.5 text-[11px] font-semibold"
+                  className="pressable mt-3 inline-flex items-center gap-1.5 rounded-md bg-mist-50 px-3 py-1.5 text-[11px] font-semibold"
                 >
                   <RotateCcw className="size-3" aria-hidden /> {d.again}
                 </button>
@@ -231,7 +231,7 @@ export function CheckoutDemo({ onPaid }: { onPaid?: () => void }) {
       </div>
 
       {step === "choose" ? (
-        <div className="bg-brand-gradient mt-3 rounded-full py-2.5 text-center text-[12px] font-semibold text-white tabular-nums">
+        <div className="bg-brand-gradient mt-3 rounded-lg py-2.5 text-center text-[12px] font-semibold text-white tabular-nums">
           {d.pay} {d.amount}
         </div>
       ) : null}
@@ -258,7 +258,7 @@ function PayButton({ onClick, disabled, label }: { onClick: () => void; disabled
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "pressable bg-brand-gradient mt-3 w-full rounded-full py-2.5 text-center text-[12px] font-semibold text-white tabular-nums disabled:opacity-50",
+        "pressable bg-brand-gradient mt-3 w-full rounded-lg py-2.5 text-center text-[12px] font-semibold text-white tabular-nums disabled:opacity-50",
       )}
     >
       {label ?? `${d.pay} ${d.amount}`}

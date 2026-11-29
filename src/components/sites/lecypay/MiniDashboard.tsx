@@ -45,7 +45,7 @@ export function MiniDashboard() {
 
   return (
     <div
-      className="rim relative w-full max-w-[340px] self-center overflow-hidden rounded-[24px] bg-black p-4 text-white shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)] lg:max-w-[calc(360*var(--fx))]"
+      className="rim relative w-full max-w-[340px] self-center overflow-hidden rounded-[12px] bg-black p-4 text-white shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)] lg:max-w-[calc(360*var(--fx))]"
       aria-hidden
     >
       <div className="flex items-center justify-between">

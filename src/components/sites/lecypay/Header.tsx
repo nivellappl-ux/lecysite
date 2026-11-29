@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "./iconsax";
 import { ctas, nav } from "./content";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";

@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "./iconsax";
 import { solutions, type SolutionCard } from "./content";
 import { Icon } from "./icons";
 import { Reveal, WordReveal } from "./Reveal";
@@ -71,7 +71,7 @@ export function SolutionsSection() {
       <div className="lp-container">
         <Reveal anim="fade-right" className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <WordReveal text={solutions.title} className="lp-h2 text-ink-950" />
-          <div role="tablist" aria-label="Tipo de solução" className="inline-flex self-start rounded-full bg-silver-100 p-1 lg:p-[calc(4*var(--fx))]">
+          <div role="tablist" aria-label="Tipo de solução" className="inline-flex self-start rounded-lg bg-silver-100 p-1 lg:p-[calc(4*var(--fx))]">
             {solutions.tabs.map((t) => (
               <button
                 key={t.id}
@@ -82,7 +82,7 @@ export function SolutionsSection() {
                 aria-controls="solucoes-painel"
                 onClick={() => setTab(t.id)}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-300 lg:px-[calc(16*var(--fx))] lg:py-[calc(8*var(--fx))] lg:text-[calc(12*var(--fx))]",
+                  "rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-300 lg:px-[calc(16*var(--fx))] lg:py-[calc(8*var(--fx))] lg:text-[calc(12*var(--fx))]",
                   t.id === tab ? "bg-ink-950 text-white" : "text-steel-600 hover:text-ink-950",
                 )}
               >

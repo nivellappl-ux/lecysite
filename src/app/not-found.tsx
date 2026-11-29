@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/sites/lecypay/iconsax";
 import { notFound as nf } from "@/components/sites/lecypay/content";
 import { DarkOverlay } from "@/components/sites/lecypay/DarkOverlay";
 import { Logo } from "@/components/sites/lecypay/Logo";
@@ -13,7 +13,7 @@ export default function NotFound() {
     <main className="p-2 sm:p-4">
       <div
         data-glow
-        className="relative flex min-h-[calc(100dvh-2rem)] flex-col items-center justify-center overflow-hidden rounded-3xl bg-ink-950 px-6 py-20 text-center text-white"
+        className="relative flex min-h-[calc(100dvh-2rem)] flex-col items-center justify-center overflow-hidden rounded-xl bg-ink-950 px-6 py-20 text-center text-white"
       >
         <DarkOverlay />
         <div className="relative flex flex-col items-center">
@@ -22,7 +22,7 @@ export default function NotFound() {
           </Link>
 
           {/* Referência "partida", como num talão de pagamento */}
-          <div className="mt-12 rounded-[28px] bg-white/[0.06] px-8 py-6 ring-1 ring-white/15 ring-inset backdrop-blur-md">
+          <div className="mt-12 rounded-[14px] bg-white/[0.06] px-8 py-6 ring-1 ring-white/15 ring-inset backdrop-blur-md">
             <p className="text-[11px] font-semibold tracking-[0.08em] text-steel-300 uppercase">{nf.referenceLabel}</p>
             <p className="mt-1 font-mono text-[clamp(3rem,2rem+6vw,6rem)] leading-none font-semibold tracking-tight text-white tabular-nums">
               {nf.code}

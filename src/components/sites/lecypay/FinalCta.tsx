@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "./iconsax";
 import { finalCta } from "./content";
 import { DarkOverlay } from "./DarkOverlay";
 import { Reveal, WordReveal } from "./Reveal";
@@ -10,7 +10,7 @@ export function FinalCta() {
     <section aria-label={finalCta.title} className="pb-12 lg:pb-[calc(120*var(--fx))]">
       <div className="lp-container">
         <Reveal anim="zoom-in">
-          <div data-glow className="lp-edge-dark relative overflow-hidden rounded-3xl px-6 py-10 text-white [--lp-edge-fill:var(--lp-ink-950)] lg:rounded-[calc(24*var(--fx))] lg:px-[calc(64*var(--fx))] lg:py-[calc(64*var(--fx))]">
+          <div data-glow className="lp-edge-dark relative overflow-hidden rounded-xl px-6 py-10 text-white [--lp-edge-fill:var(--lp-ink-950)] lg:rounded-[calc(12*var(--fx))] lg:px-[calc(64*var(--fx))] lg:py-[calc(64*var(--fx))]">
             <DarkOverlay flip />
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-[calc(48*var(--fx))]">
               <div className="max-w-[560px] lg:max-w-[calc(560*var(--fx))]">

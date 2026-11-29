@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Bell, LayoutGrid, QrCode } from "lucide-react";
+import { ArrowUpRight, Bell, LayoutGrid, QrCode } from "./iconsax";
 import { mockups, type MockupVariant } from "./content";
 import { Icon } from "./icons";
 import { cn } from "@/lib/utils";
@@ -125,12 +125,12 @@ export function PhoneMockup({
             </div>
 
             {/* seletor em pílula */}
-            <div className={cn("mt-[1em] grid grid-cols-3 rounded-full p-[0.25em] text-[0.85em]", dark ? "bg-white/8" : "bg-white")}>
+            <div className={cn("mt-[1em] grid grid-cols-3 rounded-[0.6em] p-[0.25em] text-[0.85em]", dark ? "bg-white/8" : "bg-white")}>
               {m.tabs.map((t, i) => (
                 <span
                   key={t}
                   className={cn(
-                    "rounded-full py-[0.55em] text-center",
+                    "rounded-[0.45em] py-[0.55em] text-center",
                     i === m.activeTab ? (dark ? "bg-white font-semibold text-ink-950" : "bg-ink-950 font-semibold text-white") : sub,
                   )}
                 >
@@ -140,11 +140,11 @@ export function PhoneMockup({
             </div>
 
             {/* cartão principal em vidro */}
-            <div className="relative mt-[0.8em] overflow-hidden rounded-[1.4em] bg-[#2b2d32] p-[1.1em] text-white">
+            <div className="relative mt-[0.8em] overflow-hidden rounded-[0.8em] bg-[#2b2d32] p-[1.1em] text-white">
               <span className="absolute -top-[3em] -right-[2em] size-[9em] rounded-full bg-[#c9ccd2] opacity-60 blur-[2.2em]" />
               <span className="absolute -bottom-[4em] left-[1em] size-[9em] rounded-full bg-[#5d6068] opacity-80 blur-[2.4em]" />
               <span className="absolute top-[1em] left-[40%] size-[5em] rounded-full bg-white opacity-25 blur-[2em]" />
-              <span className="absolute inset-0 rounded-[1.4em] ring-1 ring-inset ring-white/20" />
+              <span className="absolute inset-0 rounded-[0.8em] ring-1 ring-inset ring-white/20" />
               <div className="relative">
                 <div className="text-[0.75em] text-white/75">{m.hero.label}</div>
                 <div className="mt-[0.2em] flex items-baseline gap-[0.5em]">
@@ -163,7 +163,7 @@ export function PhoneMockup({
                 <div
                   key={t.label}
                   className={cn(
-                    "relative overflow-hidden rounded-[1.2em] p-[0.9em]",
+                    "relative overflow-hidden rounded-[0.7em] p-[0.9em]",
                     i === 0 ? "bg-[#dfe1e5] text-ink-950" : "bg-[#55585f] text-white",
                   )}
                 >
@@ -173,7 +173,7 @@ export function PhoneMockup({
                       i === 0 ? "bg-white opacity-90" : "bg-[#8b8f96] opacity-80",
                     )}
                   />
-                  <span className="absolute inset-0 rounded-[1.2em] ring-1 ring-inset ring-white/30" />
+                  <span className="absolute inset-0 rounded-[0.7em] ring-1 ring-inset ring-white/30" />
                   <div className="relative flex items-center justify-between">
                     <span className="flex items-center gap-[0.35em] text-[0.75em] opacity-80">
                       <Icon name={t.icon} className="size-[1.1em]" />
@@ -190,7 +190,7 @@ export function PhoneMockup({
             </div>
 
             {/* fluxo */}
-            <div className={cn("mt-[0.6em] rounded-[1.2em] p-[1em]", dark ? "bg-white/6" : "bg-white")}>
+            <div className={cn("mt-[0.6em] rounded-[0.7em] p-[1em]", dark ? "bg-white/6" : "bg-white")}>
               <div className="flex items-center justify-between text-[0.72em]">
                 <span className={sub}>{m.flow.label}</span>
                 <span className={sub}>
@@ -209,7 +209,7 @@ export function PhoneMockup({
           <div className="absolute inset-x-0 bottom-[1.4em] flex justify-center">
             <div
               className={cn(
-                "flex items-center gap-[0.5em] rounded-full p-[0.35em] shadow-[0_0.4em_1.2em_rgb(0_0_0/0.18)]",
+                "flex items-center gap-[0.5em] rounded-[0.8em] p-[0.35em] shadow-[0_0.4em_1.2em_rgb(0_0_0/0.18)]",
                 dark ? "bg-[#1b1c1f]" : "bg-white",
               )}
             >
@@ -218,7 +218,7 @@ export function PhoneMockup({
               </span>
               <span
                 className={cn(
-                  "flex items-center gap-[0.45em] rounded-full px-[1em] py-[0.6em] text-[0.9em] font-semibold",
+                  "flex items-center gap-[0.45em] rounded-[0.6em] px-[1em] py-[0.6em] text-[0.9em] font-semibold",
                   dark ? "bg-white text-ink-950" : "bg-ink-950 text-white",
                 )}
               >

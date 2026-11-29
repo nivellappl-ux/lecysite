@@ -34,7 +34,7 @@ export function PlansSection() {
         </div>
 
         <Reveal anim="zoom-in" className="mt-8 lg:mt-[calc(48*var(--fx))]">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-silver-100 via-white to-silver-200 p-4 lg:rounded-[calc(24*var(--fx))] lg:px-[calc(60*var(--fx))] lg:py-[calc(56*var(--fx))]">
+          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-silver-100 via-white to-silver-200 p-4 lg:rounded-[calc(12*var(--fx))] lg:px-[calc(60*var(--fx))] lg:py-[calc(56*var(--fx))]">
             <div className="lp-glow -right-20 -bottom-24 h-80 w-96 bg-glow-graphite/25" />
             <div className="relative grid gap-6 lg:grid-cols-[0.85fr_1fr] lg:items-center lg:gap-[calc(40*var(--fx))]">
               <ul className="grid gap-3 lg:gap-[calc(12*var(--fx))]" role="tablist" aria-label="Áreas Lecy Pay">
@@ -91,7 +91,7 @@ export function PlansSection() {
                 className="relative grid h-[460px] touch-pan-y place-items-center lg:h-[calc(470*var(--fx))]"
               >
                 {/* cartão decorativo atrás do telemóvel */}
-                <div className="absolute top-[8%] right-[2%] hidden w-[58%] rounded-2xl bg-ink-950 p-5 text-white shadow-2xl sm:block lg:rounded-[calc(14*var(--fx))] lg:p-[calc(18*var(--fx))]">
+                <div className="absolute top-[8%] right-[2%] hidden w-[58%] rounded-lg bg-ink-950 p-5 text-white shadow-2xl sm:block lg:rounded-[calc(9*var(--fx))] lg:p-[calc(18*var(--fx))]">
                   <div className="text-xs text-steel-300 lg:text-[calc(10*var(--fx))]">Resumo</div>
                   <div className="mt-3 flex h-24 items-end gap-1.5 lg:h-[calc(90*var(--fx))]">
                     {[40, 65, 50, 80, 60, 95, 70, 85].map((h, i) => (

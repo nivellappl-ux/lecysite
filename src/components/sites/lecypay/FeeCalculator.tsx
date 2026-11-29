@@ -3,7 +3,7 @@
 import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowRight, Clock, Receipt, Zap } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Clock, Receipt, Zap } from "./iconsax";
 import { calculator as c, ctas } from "./content";
 import { DotNumber, formatKz } from "./DotNumber";
 import { Reveal, WordReveal } from "./Reveal";
@@ -59,7 +59,7 @@ export function FeeCalculator() {
   return (
     <section id="calculadora" aria-label={c.title} className="py-12 lg:py-[calc(72*var(--fx))]">
       <div className="lp-container">
-        <div data-glow className="relative overflow-hidden rounded-3xl bg-black px-4 py-14 text-white sm:px-8 lg:rounded-[calc(24*var(--fx))] lg:px-[calc(56*var(--fx))] lg:py-[calc(72*var(--fx))]">
+        <div data-glow className="relative overflow-hidden rounded-xl bg-black px-4 py-14 text-white sm:px-8 lg:rounded-[calc(12*var(--fx))] lg:px-[calc(56*var(--fx))] lg:py-[calc(72*var(--fx))]">
           <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[70%] -translate-x-1/2 rounded-full bg-app-blue/30 blur-[100px]" />
 
           <div className="relative">
@@ -71,7 +71,7 @@ export function FeeCalculator() {
 
             <Reveal delay={150} className="mt-10 grid gap-3.5 lg:grid-cols-12">
               {/* Controlos — cartão de vidro */}
-              <div className="rim rounded-[28px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-xl sm:p-6 lg:col-span-5">
+              <div className="rim rounded-[14px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-xl sm:p-6 lg:col-span-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Segmented label={c.methodLabel} options={c.methods} value={method} onChange={setMethod} />
                   <Segmented label={c.periodLabel} options={c.periods} value={period} onChange={setPeriod} />
@@ -113,7 +113,7 @@ export function FeeCalculator() {
                         aria-pressed={t === ticket}
                         onClick={() => setTicket(t)}
                         className={cn(
-                          "pressable h-11 rounded-2xl font-mono text-[13px] font-semibold tabular-nums ring-1 ring-inset",
+                          "pressable h-11 rounded-lg font-mono text-[13px] font-semibold tabular-nums ring-1 ring-inset",
                           t === ticket ? "bg-white text-[#0b0b0c] ring-white" : "bg-white/[0.04] text-white/70 ring-white/12 hover:text-white",
                         )}
                       >
@@ -137,7 +137,7 @@ export function FeeCalculator() {
 
               {/* Resultado — cartão azul da app */}
               <div className="flex flex-col gap-3.5 lg:col-span-7">
-                <div className="bg-app-blue rim relative min-h-[260px] overflow-hidden rounded-[28px] p-6 sm:p-7" aria-live="polite">
+                <div className="bg-app-blue rim relative min-h-[260px] overflow-hidden rounded-[14px] p-6 sm:p-7" aria-live="polite">
                   <div className="flex items-start justify-between gap-3">
                     <p className="text-[11.5px] font-semibold tracking-[0.06em] text-white/70 uppercase">
                       {c.youReceive} · {c.periods[period].toLowerCase()}
@@ -153,7 +153,7 @@ export function FeeCalculator() {
                   </div>
                 </div>
 
-                <div className="rim rounded-[28px] border border-white/10 bg-app-surface p-6 sm:p-7">
+                <div className="rim rounded-[14px] border border-white/10 bg-app-surface p-6 sm:p-7">
                   <Compare label={c.brandLabel} value={r.ours} max={r.traditional} accent />
                   <Compare label={c.compareLabel} value={r.traditional} max={r.traditional} className="mt-5" />
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
@@ -186,7 +186,7 @@ function Segmented({
   onChange: (i: number) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex gap-0.5 rounded-[14px] border border-white/12 bg-white/[0.08] p-[3px]">
+    <div role="group" aria-label={label} className="flex gap-0.5 rounded-[10px] border border-white/12 bg-white/[0.08] p-[3px]">
       {options.map((o, i) => (
         <button
           key={o}
@@ -194,7 +194,7 @@ function Segmented({
           aria-pressed={i === value}
           onClick={() => onChange(i)}
           className={cn(
-            "pressable h-7 min-w-11 rounded-[11px] px-3 text-[12.5px] font-semibold",
+            "pressable h-7 min-w-11 rounded-[7px] px-3 text-[12.5px] font-semibold",
             i === value ? "bg-white text-[#0b0b0c]" : "text-white/55 hover:text-white",
           )}
         >

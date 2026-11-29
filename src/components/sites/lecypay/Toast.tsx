@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check } from "./iconsax";
 
 /**
  * Toast mínimo: uma chamada `toast("Copiado")`, entra de baixo com transição
@@ -63,7 +63,7 @@ function ToastItem({ toast, onDone }: { toast: ToastData; onDone: (id: number) =
       onTransitionEnd={() => {
         if (!shown) onDone(toast.id);
       }}
-      className="flex items-center gap-2 rounded-full bg-ink-950/95 py-2.5 pr-4 pl-2.5 text-sm font-medium text-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/10 backdrop-blur [transition:transform_400ms_ease,opacity_400ms_ease]"
+      className="flex items-center gap-2 rounded-xl bg-ink-950/95 py-2.5 pr-4 pl-2.5 text-sm font-medium text-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/10 backdrop-blur [transition:transform_400ms_ease,opacity_400ms_ease]"
       style={{ transform: shown ? "translateY(0)" : "translateY(120%)", opacity: shown ? 1 : 0 }}
     >
       <span className="grid size-6 place-items-center rounded-full bg-white text-ink-950">

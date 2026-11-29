@@ -1,4 +1,4 @@
-import { Building2, CreditCard, Hash, Smartphone, Zap } from "lucide-react";
+import { Building2, CreditCard, Hash, Smartphone, Zap } from "./iconsax";
 import { cn } from "@/lib/utils";
 
 const map = {

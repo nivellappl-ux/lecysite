@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { useState } from "react";
-import { ChevronDown, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ChevronDown, Globe, Mail, MapPin, MessageCircle, Phone } from "./iconsax";
 import { app, footer } from "./content";
 import { CopyButton } from "./CopyButton";
 import { DarkOverlay } from "./DarkOverlay";
@@ -111,7 +111,7 @@ export function Footer() {
               <li key={s.label}>
                 <Link
                   href={s.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/80 transition-colors hover:bg-white/10 lg:text-[calc(10*var(--fx))]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 text-xs text-white/80 transition-colors hover:bg-white/10 lg:text-[calc(10*var(--fx))]"
                 >
                   <Globe className="size-3.5" aria-hidden="true" />
                   {s.label} [PREENCHER]

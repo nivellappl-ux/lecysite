@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "./iconsax";
 import { business } from "./content";
 import { DarkOverlay } from "./DarkOverlay";
 import { MiniDashboard } from "./MiniDashboard";
